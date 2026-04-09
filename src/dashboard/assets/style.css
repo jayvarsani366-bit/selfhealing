@@ -1,0 +1,1300 @@
+/*
+   ShieldSCADA — Premium Control Room Theme
+   Dark industrial aesthetic with cyan/blue SCADA accents
+   Micro-animations, glass panels, responsive layout
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Design Tokens ────────────────────────────────────────── */
+:root {
+    --bg-deep:       #030712;
+    --bg-panel:      rgba(15, 23, 42, 0.85);
+    --bg-panel-solid:#0f172a;
+    --bg-card:       rgba(15, 23, 42, 0.65);
+    --bg-kpi:        rgba(6, 12, 30, 0.90);
+
+    --border-subtle: rgba(56, 189, 248, 0.10);
+    --border-card:   rgba(56, 189, 248, 0.15);
+    --border-hover:  rgba(56, 189, 248, 0.35);
+    --border-strong: rgba(56, 189, 248, 0.50);
+
+    --accent-cyan:   #22d3ee;
+    --accent-blue:   #38bdf8;
+    --accent-green:  #34d399;
+    --accent-amber:  #fbbf24;
+    --accent-red:    #f87171;
+    --accent-purple: #a78bfa;
+    --accent-pink:   #f472b6;
+    --accent-orange: #fb923c;
+
+    --text-primary:  #f1f5f9;
+    --text-secondary:#cbd5e1;
+    --text-muted:    #64748b;
+    --text-dim:      #475569;
+
+    --glow-cyan:     0 0 20px rgba(34, 211, 238, 0.15), 0 0 60px rgba(34, 211, 238, 0.05);
+    --glow-green:    0 0 20px rgba(52, 211, 153, 0.15);
+    --glow-red:      0 0 20px rgba(248, 113, 113, 0.15);
+
+    --radius:        12px;
+    --radius-sm:     8px;
+    --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-deep);
+    background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(34, 211, 238, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+        linear-gradient(rgba(15, 23, 42, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.35) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Container ────────────────────────────────────────────── */
+.dash-container {
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem 3rem;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.dashboard-header {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(3, 7, 18, 0.0) 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1.5rem 1.75rem 1.75rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.dashboard-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.3;
+}
+
+.header-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    margin: 0;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1;
+}
+
+.header-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin: 0.35rem 0 0 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn, .nav-btn-manual {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition);
+    background: rgba(34, 211, 238, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-cyan);
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: rgba(34, 211, 238, 0.15);
+    box-shadow: var(--glow-cyan);
+}
+
+.nav-btn-manual {
+    color: var(--accent-orange);
+    border-color: rgba(251, 146, 60, 0.3);
+    background: rgba(251, 146, 60, 0.05);
+}
+
+.nav-btn-manual:hover {
+    background: rgba(251, 146, 60, 0.15);
+    box-shadow: 0 0 15px rgba(251, 146, 60, 0.2);
+}
+
+.live-clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+/* ─── Status Indicator ─────────────────────────────────────── */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: var(--transition);
+}
+
+/* ─── Glass Cards ──────────────────────────────────────────── */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem 1.5rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-1px);
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* ─── KPI Cards ────────────────────────────────────────────── */
+.kpi-card {
+    background: var(--bg-kpi);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    flex: 1;
+    min-width: 160px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.kpi-card:hover {
+    border-color: var(--border-hover);
+    border-left-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+}
+
+.kpi-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kpi-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.10);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.kpi-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+/* ─── Section Titles ───────────────────────────────────────── */
+.section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-title .section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    color: var(--accent-cyan);
+}
+
+.section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(56, 189, 248, 0.25), transparent);
+}
+
+/* ─── Grid Layouts ─────────────────────────────────────────── */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.grid-full {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* ─── Tables ───────────────────────────────────────────────── */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+}
+
+thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+th {
+    padding: 0.75rem 1rem;
+    background: var(--bg-deep);
+    color: var(--accent-cyan);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 2px solid rgba(34, 211, 238, 0.20);
+    white-space: nowrap;
+}
+
+th:first-child { border-radius: 6px 0 0 0; }
+th:last-child  { border-radius: 0 6px 0 0; }
+
+td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.80);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+tr {
+    transition: background 0.15s ease;
+}
+
+tr:nth-child(even) {
+    background: rgba(15, 23, 42, 0.50);
+}
+
+tr:nth-child(odd) {
+    background: rgba(6, 12, 30, 0.40);
+}
+
+tr:hover {
+    background: rgba(34, 211, 238, 0.06) !important;
+}
+
+/* Fault type badges in table */
+.fault-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: 1px solid;
+}
+
+.result-success {
+    color: var(--accent-green);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.result-failed {
+    color: var(--accent-red);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* ─── Model Performance Cards ──────────────────────────────── */
+.model-card {
+    background: var(--bg-kpi);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.model-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+}
+
+.model-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.model-accuracy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.model-metric-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+}
+
+/* ─── Hardware Panel ───────────────────────────────────────── */
+.hw-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 0.25rem;
+}
+
+.hw-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hw-relay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border: 1px solid;
+}
+
+/* ─── Live Indicator Dot ───────────────────────────────────── */
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+    animation: pulse-dot 2s ease-in-out infinite;
+    margin-right: 6px;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--accent-green); }
+    50%      { opacity: 0.4; box-shadow: 0 0 12px var(--accent-green); }
+}
+
+/* ─── Animated Scan Line ───────────────────────────────────── */
+.glass-card.scanning::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.03), transparent);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0%   { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ─── Footer ───────────────────────────────────────────────── */
+.dashboard-footer {
+    text-align: center;
+    padding: 2.5rem 0 1rem;
+    color: var(--text-dim);
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    opacity: 0.5;
+}
+
+/* ─── No-data placeholder ──────────────────────────────────── */
+.no-data {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+/* ─── Scrollbars ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+
+/* ─── Sensor Connections Panel ─────────────────────────────── */
+.sensor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.60);
+    transition: var(--transition);
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+.sensor-row:last-child {
+    border-bottom: none;
+}
+
+.sensor-row:hover {
+    background: rgba(34, 211, 238, 0.04);
+}
+
+.sensor-row-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sensor-row-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sensor-icon {
+    font-size: 1.2rem;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.80);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+}
+
+.sensor-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+}
+
+.sensor-detail {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-top: 1px;
+}
+
+.sensor-dot {
+    font-size: 0.65rem;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.sensor-status {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+/* ─── SCADA Component Cards ────────────────────────────────── */
+.scada-comp-card {
+    background: var(--bg-kpi);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.scada-comp-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.25), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.scada-comp-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+}
+
+.scada-comp-card:hover::before {
+    opacity: 1;
+}
+
+.scada-comp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.scada-comp-abbr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+.scada-comp-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.scada-comp-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+}
+
+.scada-comp-meta {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+}
+
+/* ─── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .dash-container { padding: 0.75rem 1rem 2rem; }
+}
+
+/* ─── Premium UI Effects V4 ────────────────────────────────── */
+.crt-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+.radar-scan {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 480px;
+    height: 480px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.1);
+    background: conic-gradient(from 0deg, transparent 70%, rgba(34, 211, 238, 0.2) 100%);
+    animation: radar-spin 4s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes radar-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mode-banner {
+    animation: pulse-banner 2s infinite alternate;
+}
+
+@keyframes pulse-banner {
+    from { box-shadow: 0 0 10px rgba(251, 146, 60, 0.1); }
+    to { box-shadow: 0 0 25px rgba(251, 146, 60, 0.3); }
+}
+
+.pending-fault-card {
+    background: rgba(20, 20, 25, 0.8);
+    border-left: 4px solid var(--accent-red);
+    padding: 10px 15px;
+    border-radius: 4px;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+}
+
+.pending-fault-card:hover {
+    background: rgba(30, 30, 35, 0.9);
+    transform: translateX(5px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HIGH-SECURITY LOGIN PAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* ─── Animated Grid Background ─────────────────────────────── */
+.login-grid-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-drift 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes grid-drift {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.login-grid-bg::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 800px; height: 800px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, transparent 70%);
+    animation: login-pulse-bg 4s ease-in-out infinite;
+}
+
+@keyframes login-pulse-bg {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* ─── Login Card ───────────────────────────────────────────── */
+.login-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    background: rgba(10, 15, 30, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    border-radius: 16px;
+    padding: 2.5rem 2.5rem 2rem;
+    box-shadow:
+        0 0 40px rgba(34, 211, 238, 0.06),
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    animation: login-card-appear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-blue), transparent);
+    border-radius: 16px 16px 0 0;
+    animation: login-top-glow 3s ease-in-out infinite;
+}
+
+@keyframes login-card-appear {
+    0%   { opacity: 0; transform: translateY(30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes login-top-glow {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+}
+
+/* ─── Shield Icon ──────────────────────────────────────────── */
+.login-shield-wrapper {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.login-shield-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    font-size: 2rem;
+    background: rgba(34, 211, 238, 0.08);
+    border: 2px solid rgba(34, 211, 238, 0.25);
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+    animation: shield-rotate 6s linear infinite;
+}
+
+@keyframes shield-rotate {
+    0%   { box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+    50%  { box-shadow: 0 0 40px rgba(34, 211, 238, 0.3); }
+    100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+}
+
+/* ─── Login Title / Subtitle ───────────────────────────────── */
+.login-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    text-align: center;
+    margin: 0;
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-align: center;
+    color: var(--text-muted);
+    margin: 0.3rem 0 0;
+    font-weight: 600;
+}
+
+.login-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.2), transparent);
+    margin: 1.5rem 0;
+}
+
+/* ─── Form Inputs ──────────────────────────────────────────── */
+.login-form {
+    margin-bottom: 1.25rem;
+}
+
+.login-label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.4rem;
+}
+
+.login-input {
+    width: 100% !important;
+    padding: 0.85rem 1.1rem !important;
+    background: rgba(6, 12, 30, 0.9) !important;
+    border: 1px solid rgba(34, 211, 238, 0.15) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 1px !important;
+    outline: none !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+.login-input:focus {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.15), inset 0 0 10px rgba(34, 211, 238, 0.03) !important;
+}
+
+.login-input::placeholder {
+    color: var(--text-dim) !important;
+    font-family: 'Inter', sans-serif !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ─── Camera Section ───────────────────────────────────────── */
+.camera-section {
+    margin: 1.5rem 0;
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(3, 7, 18, 0.8);
+    animation: camera-appear 0.5s ease;
+}
+
+@keyframes camera-appear {
+    0%   { opacity: 0; max-height: 0; }
+    100% { opacity: 1; max-height: 600px; }
+}
+
+.camera-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-cyan);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.camera-live-badge {
+    margin-left: auto;
+    color: var(--accent-red);
+    font-size: 0.65rem;
+    animation: pulse-dot 1s infinite;
+}
+
+.camera-viewport {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    background: #000;
+    overflow: hidden;
+}
+
+.camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+/* ─── Camera Scan Line ─────────────────────────────────────── */
+.camera-scan-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    box-shadow: 0 0 15px var(--accent-cyan);
+    animation: scan-sweep 2.5s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes scan-sweep {
+    0%   { top: 0; }
+    100% { top: 100%; }
+}
+
+/* ─── Face Detection Box ──────────────────────────────────── */
+.face-detect-box {
+    position: absolute;
+    display: none;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+    pointer-events: none;
+    z-index: 6;
+    transition: all 0.15s ease;
+}
+
+.face-detect-box::before,
+.face-detect-box::after {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    border-color: var(--accent-cyan);
+    border-style: solid;
+}
+
+.face-detect-box::before {
+    top: -2px; left: -2px;
+    border-width: 3px 0 0 3px;
+}
+
+.face-detect-box::after {
+    bottom: -2px; right: -2px;
+    border-width: 0 3px 3px 0;
+}
+
+/* ─── Live Detection Tag ──────────────────────────────────── */
+.camera-live-tag {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-red);
+    z-index: 7;
+}
+
+.live-rec-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    animation: pulse-dot 1s infinite;
+    display: inline-block;
+}
+
+/* ─── Scan Progress Bar ───────────────────────────────────── */
+.scan-progress {
+    height: 3px;
+    background: rgba(15, 23, 42, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.face-status-text {
+    padding: 0.6rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+    text-align: center;
+    border-top: 1px solid rgba(34, 211, 238, 0.08);
+}
+
+/* ─── Login Button ─────────────────────────────────────────── */
+.login-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(56, 189, 248, 0.08));
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 10px;
+    color: var(--accent-cyan);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.15));
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+    transform: translateY(-1px);
+}
+
+.login-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.login-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.login-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.08), transparent);
+    animation: btn-shimmer 3s linear infinite;
+}
+
+@keyframes btn-shimmer {
+    0%   { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ─── Status Terminal ──────────────────────────────────────── */
+.login-terminal {
+    margin-top: 1.25rem;
+    background: rgba(3, 7, 18, 0.9);
+    border: 1px solid rgba(34, 211, 238, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.login-terminal::before {
+    content: '● SECURITY TERMINAL';
+    display: block;
+    padding: 0.4rem 0.8rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    background: rgba(15, 23, 42, 0.6);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.08);
+}
+
+.terminal-output {
+    padding: 0.8rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+/* ─── Warning Overlay ──────────────────────────────────────── */
+.login-warning-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(248, 113, 113, 0.06);
+    z-index: 9998;
+    animation: warning-flash 0.5s ease;
+}
+
+@keyframes warning-flash {
+    0%, 100% { background: rgba(248, 113, 113, 0.06); }
+    25%      { background: rgba(248, 113, 113, 0.15); }
+    50%      { background: rgba(248, 113, 113, 0.06); }
+    75%      { background: rgba(248, 113, 113, 0.12); }
+}
+
+.warning-box {
+    background: rgba(15, 5, 5, 0.95);
+    border: 2px solid var(--accent-red);
+    border-radius: 12px;
+    padding: 2rem 3rem;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(248, 113, 113, 0.2);
+    animation: warning-shake 0.4s ease;
+}
+
+@keyframes warning-shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-10px); }
+    40%      { transform: translateX(10px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+}
+
+.warning-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: warning-pulse 1s infinite;
+}
+
+@keyframes warning-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+}
+
+.warning-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent-red);
+    margin-bottom: 0.5rem;
+}
+
+.warning-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* ─── Success Animation ───────────────────────────────────── */
+.login-success-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(52, 211, 153, 0.06);
+    z-index: 9998;
+    animation: success-glow 1s ease;
+}
+
+@keyframes success-glow {
+    0%   { background: rgba(52, 211, 153, 0.0); }
+    50%  { background: rgba(52, 211, 153, 0.12); }
+    100% { background: rgba(52, 211, 153, 0.04); }
+}
+
+.success-box {
+    text-align: center;
+    animation: success-appear 0.6s ease;
+}
+
+@keyframes success-appear {
+    0%   { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.success-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--accent-green);
+}
+
+/* ─── Attempts Bar ─────────────────────────────────────────── */
+.login-attempts-bar {
+    position: relative;
+    z-index: 2;
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+}
+
+/* ─── Lockout State ────────────────────────────────────────── */
+.login-locked .login-card {
+    border-color: var(--accent-red) !important;
+    box-shadow: 0 0 40px rgba(248, 113, 113, 0.15) !important;
+}
+
+.login-locked .login-shield-icon {
+    border-color: rgba(248, 113, 113, 0.4) !important;
+    box-shadow: 0 0 30px rgba(248, 113, 113, 0.2) !important;
+}
+

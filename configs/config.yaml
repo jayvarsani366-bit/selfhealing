@@ -1,0 +1,182 @@
+# =============================================================================
+# Self-Healing Network for SCADA and IoT - Configuration File
+# =============================================================================
+
+# Network Simulation Settings
+network:
+  num_scada_nodes: 5
+  num_iot_sensors: 20
+  num_plc_devices: 8
+  num_rtu_devices: 4
+  num_hmi_stations: 2
+  num_edge_nodes: 3
+  num_fog_gateways: 2
+  topology: "mesh"
+  protocols:
+    - modbus_tcp
+    - dnp3
+    - mqtt
+    - opc_ua
+    - coap
+
+# Data Generation Settings
+data_generation:
+  normal_samples: 10000
+  attack_samples: 3000
+  fault_types:
+    - device_overheating
+    - link_failure
+    - packet_loss
+    - latency_spike
+    - unauthorized_access
+    - data_injection
+    - dos_attack
+    - man_in_the_middle
+    - sensor_drift
+    - firmware_corruption
+  noise_level: 0.05
+  time_window: 60
+  sampling_rate: 1.0
+
+# ML/DL Model Settings
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 15
+    min_samples_split: 5
+    random_state: 42
+
+  isolation_forest:
+    n_estimators: 100
+    contamination: 0.15
+    random_state: 42
+
+  lstm:
+    sequence_length: 30
+    hidden_units: 64
+    num_layers: 2
+    dropout: 0.3
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 32
+    num_classes: 11          # 0=normal + 10 fault types
+
+  autoencoder:
+    encoding_dim: 16
+    hidden_layers: [64, 32]
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 32
+    threshold_percentile: 95
+
+  gradient_boosting:
+    n_estimators: 200
+    learning_rate: 0.1
+    max_depth: 5
+
+  svm:
+    kernel: "rbf"
+    C: 1.0
+    gamma: "scale"
+    max_train_samples: 5000  # cap for speed
+
+# Reinforcement Learning Settings
+reinforcement_learning:
+  algorithm: "dqn"
+  state_size: 20
+  action_size: 6
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 0.995
+  learning_rate: 0.001
+  memory_size: 10000
+  batch_size: 64
+  target_update: 10
+  episodes: 500
+
+# Self-Healing Settings
+healing:
+  actions:
+    - node_reboot
+    - reroute_traffic
+    - load_balance
+    - isolate_node
+    - resource_reallocation
+    - firmware_rollback
+  proactive_threshold: 0.7
+  reactive_threshold: 0.9
+  max_healing_time: 5.0
+  fallback_enabled: true
+  knowledge_base_path: "data/knowledge_base.json"
+
+# Dashboard Settings
+dashboard:
+  host: "0.0.0.0"
+  port: 8050
+  update_interval: 2000       # ms - live refresh rate
+  max_display_points: 200
+  theme: "dark"
+
+# Logging Settings
+logging:
+  level: "INFO"
+  log_file: "logs/self_healing.log"
+  max_file_size: 10485760
+  backup_count: 5
+
+# Advanced Architecture Settings (v3)
+advanced:
+  marl_enabled: true               # Enable Multi-Agent RL at fog level
+  rul_enabled: true                # Remaining Useful Life prediction
+  blockchain_enabled: true         # Immutable cryptographic logging
+  blockchain_ledger_path: "data/blockchain_ledger.json"
+  dashboard_mode: "auto"           # "auto" or "manual"
+
+
+# ============================================================
+# HARDWARE INTEGRATION SETTINGS (ESP32 + Sensors)
+# ============================================================
+hardware:
+  enabled: false              # Set true when real hardware connected
+  mode: "mqtt"               # "mqtt" or "serial"
+
+  # ESP32 sends data to this MQTT broker (run locally with mosquitto)
+  mqtt:
+    broker_host: "localhost"
+    broker_port: 1883
+    username: ""
+    password: ""
+    # Topics ESP32 publishes to:
+    topics:
+      sensor_data: "scada/esp32/sensors"     # DHT11 + MQ2 data
+      device_status: "scada/esp32/status"    # device health
+      alerts: "scada/esp32/alerts"           # local buzzer alerts
+    # Topics self-healing engine publishes to:
+    healing_command_topic: "scada/commands/heal"   # send heal commands to ESP32
+    relay_topic: "scada/commands/relay"            # control relay on/off
+
+  # ESP32 Serial (alternative to MQTT if no WiFi)
+  serial:
+    port: "COM3"              # Change to your COM port (Windows)
+    baudrate: 115200
+    timeout: 5
+
+  # Sensor thresholds for real hardware fault detection
+  sensor_thresholds:
+    dht11:
+      temperature_high: 40.0  # Celsius - fault if > 40°C
+      humidity_high: 85.0     # % - fault if > 85%
+    mq2:
+      gas_threshold: 400      # ADC value - fault if > 400 (smoke/gas detected)
+
+  # Physical device settings for full SCADA (future expansion)
+  modbus:
+    host: "192.168.1.100"
+    port: 502
+    unit_id: 1
+    timeout: 3.0
+
+  opc_ua:
+    endpoint: "opc.tcp://192.168.1.100:4840"
+    security_policy: "Basic256Sha256"
